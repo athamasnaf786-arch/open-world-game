@@ -1,6 +1,6 @@
 {
-  "name": "Island Game",
-  "short_name": "Island Game",
+  "name": "ASH Open World Game",
+  "short_name": "ASH World",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#071b2c",

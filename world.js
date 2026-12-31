@@ -65,3 +65,17 @@ export function makeCar(scene,x,z,color=0x2f9ad1,style="sedan"){
  const wheels=[];for(const sx of [-1.2,1.2])for(const sz of [-q[2]*.31,q[2]*.31]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.35,16),mat(0x17191d));w.rotation.z=Math.PI/2;w.position.set(sx,.72,sz);w.castShadow=true;group.add(w);wheels.push(w)}
  group.position.set(x,0,z);scene.add(group);return {group,wheels};
 }
+
+// Lightweight code-built motorcycle used by the player and city traffic.
+export function makeBike(scene,x,z,color=0xe34b35){
+ const g=new THREE.Group(),paint=mat(color,.38),rubber=mat(0x17191d),metal=mat(0x9ba8ae,.3);
+ const wheelGeo=new THREE.TorusGeometry(.43,.105,8,18);
+ const wheels=[];for(const zz of [-.88,.88]){const w=new THREE.Mesh(wheelGeo,rubber);w.rotation.y=Math.PI/2;w.position.set(0,.52,zz);g.add(w);wheels.push(w)}
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(.28,.28,1.35),metal);frame.position.set(0,.83,0);g.add(frame);
+ const tank=new THREE.Mesh(new THREE.SphereGeometry(.42,12,8),paint);tank.scale.set(.8,.65,1.15);tank.position.set(0,1.15,-.12);g.add(tank);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(.55,.16,.62),rubber);seat.position.set(0,1.28,.52);g.add(seat);
+ const fork=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.9,8),metal);fork.position.set(0,.9,-.72);fork.rotation.x=-.2;g.add(fork);
+ const handle=new THREE.Mesh(new THREE.BoxGeometry(1,.07,.08),metal);handle.position.set(0,1.55,-.78);g.add(handle);
+ const rider=new THREE.Group(),torso=new THREE.Mesh(new THREE.CapsuleGeometry(.23,.52,3,6),mat(0x263e72));torso.position.y=1.75;rider.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mat(0xd9ad8c));head.position.set(0,2.16,.05);rider.add(head);g.add(rider);
+ g.position.set(x,0,z);g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);return {group:g,wheels};
+}
