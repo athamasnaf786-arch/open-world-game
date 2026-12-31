@@ -10,12 +10,12 @@ function label(scene,text,x,z,color="#ffffff"){const c=document.createElement("c
 export function buildWorld(scene){
  scene.background=new THREE.Color(0x83c8e9);scene.fog=new THREE.Fog(0x9bcde0,150,330);
  const water=new THREE.Mesh(new THREE.PlaneGeometry(500,500,80,80),new THREE.MeshStandardMaterial({color:0x0875a7,roughness:.35,metalness:.12}));water.rotation.x=-Math.PI/2;water.position.y=-1.3;scene.add(water);
- const islands=[{x:-55,z:0,w:94,d:112,color:0x69a84d},{x:55,z:-47,w:88,d:72,color:0x545957},{x:55,z:48,w:88,d:76,color:0x789c55}];
- for(const i of islands){const land=new THREE.Mesh(new THREE.CylinderGeometry(1,1.08,.5,64,1),mat(i.color));land.scale.set(i.w/2,1,i.d/2);land.position.set(i.x,-.15,i.z);land.receiveShadow=true;scene.add(land);const shore=new THREE.Mesh(new THREE.CylinderGeometry(1,1.08,.7,64),mat(0x746b55));shore.scale.set(i.w/2+.5,1,i.d/2+.5);shore.position.set(i.x,-.2,i.z);scene.add(shore)}
+ const islands=[{x:-55,z:0,w:94,d:112,color:0x69a84d},{x:55,z:-47,w:88,d:72,color:0x545957},{x:55,z:48,w:88,d:88,color:0x789c55}];
+ for(const i of islands){const land=new THREE.Mesh(new THREE.BoxGeometry(i.w,.5,i.d),mat(i.color));land.position.set(i.x,-.15,i.z);land.receiveShadow=true;scene.add(land);const shore=new THREE.Mesh(new THREE.BoxGeometry(i.w+1,.3,i.d+1),mat(0x746b55));shore.position.set(i.x,-.2,i.z);scene.add(shore)}
  // Three road bridges, visually distinct from the single rail bridge.
  const bridges=[];
  const bridge=(x,z,len=26)=>{box(scene,x,.04,z,len,.3,7,0x9a9b91);bridges.push({x,z,length:len,width:7,top:.19});for(let k=-len/2;k<=len/2;k+=3){box(scene,x+k,.78,z-3.5,.35,1,.35,0xddd0a9);box(scene,x+k,.78,z+3.5,.35,1,.35,0xddd0a9)}};
- bridge(0,-47,26);bridge(0,-2,26);bridge(0,45,26);
+ bridge(1.5,-40,23);bridge(1.5,-20,23);bridge(1.5,35,23);
  // Road networks on each island.
  road(scene,[[-95,-30],[-90,-48],[-65,-52],[-35,-50],[-18,-30],[-15,20],[-28,50],[-60,55],[-88,40],[-95,-30]],5);
  road(scene,[[-85,0],[-65,0],[-50,-15],[-35,-5],[-25,25],[-45,40],[-70,35],[-85,0]],4);
