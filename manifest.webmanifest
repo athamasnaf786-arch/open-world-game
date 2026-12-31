@@ -1,0 +1,9 @@
+{
+  "name": "Island Game",
+  "short_name": "Island Game",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071b2c",
+  "theme_color": "#071b2c",
+  "orientation": "landscape"
+}
